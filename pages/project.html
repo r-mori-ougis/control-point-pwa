@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17604a">
+  <title>プロジェクト画面 | 基準点選点支援</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="../index.html">基準点選点支援</a>
+    <nav class="top-nav" aria-label="主要画面">
+      <a href="../index.html">プロジェクト</a>
+      <a href="./project.html" aria-current="page">作業画面</a>
+      <a href="./calibration.html" data-requires-drawing>標定</a>
+      <a href="./map.html">メイン</a>
+      <a href="./points.html">点一覧</a>
+      <a href="./export.html">SIMA</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-head">
+      <p class="eyebrow">Workspace</p>
+      <h1>プロジェクト画面</h1>
+      <p>図面読込、シーマ読込、標定、候補点登録、エクスポートへ進む作業入口です。</p>
+    </section>
+
+    <section class="form-panel">
+      <label>プロジェクト<select id="projectSelect"></select></label>
+      <div class="project-meta-grid">
+        <label>現場名<input id="siteName"></label>
+        <label>地区名<input id="district"></label>
+        <label>発注者<input id="client"></label>
+        <label>年度<input id="fiscalYear" inputmode="numeric"></label>
+      </div>
+      <label>備考<textarea id="projectNote" rows="2"></textarea></label>
+      <div class="toolbar">
+        <button id="saveProjectMetaBtn" class="primary-btn" type="button">プロジェクト保存</button>
+        <a class="secondary-btn link-btn" href="../index.html">一覧へ戻る</a>
+      </div>
+    </section>
+
+    <section class="workflow-grid">
+      <a class="workflow-tile" href="#drawingInput">図面読込</a>
+      <button class="workflow-tile" type="button" disabled>シーマ読込</button>
+      <a class="workflow-tile" href="./calibration.html" data-requires-drawing>標定</a>
+      <a class="workflow-tile" href="./map.html">候補点登録</a>
+      <a class="workflow-tile" href="./export.html">エクスポート</a>
+    </section>
+
+    <section class="form-panel">
+      <div class="section-head compact">
+        <p class="eyebrow">Drawing</p>
+        <h2>図面読込</h2>
+      </div>
+      <label>
+        図面ファイル
+        <input id="drawingInput" type="file" accept=".pdf,.tif,.tiff,.jpg,.jpeg,.png,.dxf,.sfc,.p21,application/pdf,image/*">
+      </label>
+      <div class="toolbar">
+        <button id="saveDrawingBtn" class="primary-btn" type="button">図面を保存</button>
+        <a class="secondary-btn link-btn" href="./calibration.html" data-requires-drawing>標定へ</a>
+      </div>
+      <p id="statusText" class="status-text"></p>
+      <div id="drawingInfo" class="info-panel"></div>
+      <div id="drawingPreview" class="drawing-preview"></div>
+    </section>
+
+    <section class="debug-panel">
+      <div class="panel-title">
+        <h2>処理ログ</h2>
+        <button id="clearLogBtn" class="secondary-btn" type="button">クリア</button>
+      </div>
+      <div id="debugLog" class="debug-log"></div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

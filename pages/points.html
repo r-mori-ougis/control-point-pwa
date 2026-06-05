@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17604a">
+  <title>点一覧 | 基準点選点支援</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="../index.html">基準点選点支援</a>
+    <nav class="top-nav" aria-label="主要画面">
+      <a href="./project.html">図面読込</a>
+      <a href="./calibration.html">標定</a>
+      <a href="./map.html">メイン</a>
+      <a href="./points.html" aria-current="page">点一覧</a>
+      <a href="./export.html">SIMA</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-head">
+      <p class="eyebrow">Points</p>
+      <h1>点一覧</h1>
+    </section>
+    <section class="toolbar">
+      <select id="projectSelect"></select>
+      <a class="primary-btn link-btn" href="./map.html">メイン画面</a>
+    </section>
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>点名</th><th>X</th><th>Y</th><th>登録方法</th><th>備考</th><th>登録日時</th><th>操作</th></tr>
+        </thead>
+        <tbody id="pointsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

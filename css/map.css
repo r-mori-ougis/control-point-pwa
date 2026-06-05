@@ -1,0 +1,109 @@
+.split-shell,
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 14px;
+  height: calc(100vh - 73px);
+  padding: 14px;
+}
+
+.map-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  background: #d9e0db;
+  border: 1px solid #c6d2cc;
+  border-radius: 8px;
+}
+
+#mapCanvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  background: #eef2ee;
+}
+
+#mapCanvas.transparent-canvas {
+  background: transparent;
+}
+
+.drawing-embed {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.map-hint,
+.gps-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d2a25;
+  font-weight: 700;
+}
+
+.gps-badge {
+  bottom: auto;
+  top: 12px;
+  z-index: 3;
+}
+
+.stats-box.warning {
+  background: #f7e4e4;
+  color: var(--danger);
+}
+
+.side-panel,
+.tool-dock {
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.tool-dock .primary-btn,
+.tool-dock .secondary-btn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .split-shell,
+  .map-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .map-stage {
+    height: 62vh;
+  }
+
+  .tool-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-dock select,
+  .tool-dock .stats-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .tool-dock {
+    grid-template-columns: 1fr;
+  }
+}
